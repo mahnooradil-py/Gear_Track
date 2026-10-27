@@ -31,11 +31,11 @@ async function renderEquipmentList() {
         <h3>${item.name}</h3>
         <span class="badge">${item.category}</span>
         <p>Status: <strong>${item.status}</strong></p>
-        ${item.status === 'available' ? '<button class="btn" data-equipment-id="${item.id}">Checkout</button>' : ''}
+        ${item.status === 'available' ? `<button class="btn" data-equipment-id="${item.id}">Checkout</button>` : ''}
     </li>`).join('');
 
     container.addEventListener('click', (event) => {
-        const button = event.target.closest('button[data-equipment-id');
+        const button = event.target.closest('button[data-equipment-id]');
 
         if (!button) return;
 
