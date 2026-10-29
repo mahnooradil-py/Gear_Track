@@ -42,9 +42,9 @@ async function renderEquipmentList() {
         // alert(`Selected equipment: ${button.dataset.equipmentId}`);
         document.getElementById('checkout-form').reset();
         document.getElementById('checkout-modal').showModal();
-        // document.getElementById('borrower-name').focus();
-        // document.getElementById('borrower-email').value = ''
-        // document.getElementById('return-date').value = '';
+        /* document.getElementById('borrower-name').focus();
+        document.getElementById('borrower-email').value = ''
+        document.getElementById('return-date').value = ''; */
     });
 
 
@@ -56,7 +56,12 @@ document.getElementById('cancel-checkout').addEventListener('click', () => {
 
 document.getElementById('checkout-form').addEventListener('submit', (event) => {
     event.preventDefault();
-    alert('Form submitted successfully!');
+    // alert('Form submitted successfully!');
+
+    const borrowerName = document.getElementById('borrower-name').value;
+    const borrowerEmail = document.getElementById('borrower-email').value;
+    const dueDate = document.getElementById('return-date').value;
+    alert(`${borrowerName}, ${borrowerEmail}, ${dueDate}`);
 });
 
 /**
