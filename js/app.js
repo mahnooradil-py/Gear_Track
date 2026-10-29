@@ -40,10 +40,11 @@ async function renderEquipmentList() {
         if (!button) return;
 
         // alert(`Selected equipment: ${button.dataset.equipmentId}`);
+        document.getElementById('checkout-form').reset();
         document.getElementById('checkout-modal').showModal();
-        document.getElementById('borrower-name').focus();
-        document.getElementById('borrower-email').value = ''
-        document.getElementById('return-date').value = '';
+        // document.getElementById('borrower-name').focus();
+        // document.getElementById('borrower-email').value = ''
+        // document.getElementById('return-date').value = '';
     });
 
 
@@ -51,6 +52,11 @@ async function renderEquipmentList() {
 
 document.getElementById('cancel-checkout').addEventListener('click', () => {
     document.getElementById('checkout-modal').close();
+});
+
+document.getElementById('checkout-form').addEventListener('submit', (event) => {
+    event.preventDefault();
+    alert('Form submitted successfully!');
 });
 
 /**
