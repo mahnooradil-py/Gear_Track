@@ -58,14 +58,23 @@ document.getElementById('cancel-checkout').addEventListener('click', () => {
     document.getElementById('checkout-modal').close();
 });
 
-document.getElementById('checkout-form').addEventListener('submit', (event) => {
+document.getElementById('checkout-form').addEventListener('submit', async (event) => {
     event.preventDefault();
     // alert('Form submitted successfully!');
 
     const borrowerName = document.getElementById('borrower-name').value;
     const borrowerEmail = document.getElementById('borrower-email').value;
     const dueDate = document.getElementById('return-date').value;
-    alert(`${selectedEquipmentId}, ${borrowerName}, ${borrowerEmail}, ${dueDate}`);
+
+    // alert(`${selectedEquipmentId}, ${borrowerName}, ${borrowerEmail}, ${dueDate}`);
+
+    await dataService.saveLoan({
+        equipmentId: selectedEquipmentId,
+        borrowerName,
+        borrowerEmail,
+        dueDate
+    });
+
 });
 
 /**
