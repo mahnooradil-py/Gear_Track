@@ -75,6 +75,10 @@ document.getElementById('checkout-form').addEventListener('submit', async (event
         dueDate
     });
 
+    document.getElementById('checkout-modal').close();
+
+    await renderEquipmentList();
+
 });
 
 /**
