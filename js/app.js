@@ -39,7 +39,8 @@ async function renderEquipmentList() {
 
         if (!button) return;
 
-        alert(`Selected equipment: ${button.dataset.equipmentId}`);
+        // alert(`Selected equipment: ${button.dataset.equipmentId}`);
+        document.getElementById('checkout-modal').showModal();
     });
 
 
