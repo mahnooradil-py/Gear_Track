@@ -79,6 +79,8 @@ document.getElementById('checkout-form').addEventListener('submit', async (event
 
     await renderEquipmentList();
 
+    await renderActiveLoans();
+
 });
 
 /**
