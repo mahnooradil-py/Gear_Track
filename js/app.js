@@ -49,6 +49,10 @@ async function renderEquipmentList() {
 
 }
 
+document.getElementById('cancel-checkout').addEventListener('click', () => {
+    document.getElementById('checkout-modal').close();
+});
+
 /**
  * Render the list of active loans into the page.
  * It also looks up the equipment name for each loan.
