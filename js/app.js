@@ -6,6 +6,8 @@
 
 import { dataService } from './dataService.js';
 
+let selectedEquipmentId = null;
+
 window.addEventListener("DOMContentLoaded", start);
 
 /**
@@ -39,6 +41,8 @@ async function renderEquipmentList() {
 
         if (!button) return;
 
+        selectedEquipmentId = button.dataset.equipmentId;
+
         // alert(`Selected equipment: ${button.dataset.equipmentId}`);
         document.getElementById('checkout-form').reset();
         document.getElementById('checkout-modal').showModal();
@@ -61,7 +65,7 @@ document.getElementById('checkout-form').addEventListener('submit', (event) => {
     const borrowerName = document.getElementById('borrower-name').value;
     const borrowerEmail = document.getElementById('borrower-email').value;
     const dueDate = document.getElementById('return-date').value;
-    alert(`${borrowerName}, ${borrowerEmail}, ${dueDate}`);
+    alert(`${selectedEquipmentId}, ${borrowerName}, ${borrowerEmail}, ${dueDate}`);
 });
 
 /**
