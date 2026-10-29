@@ -41,6 +41,7 @@ async function renderEquipmentList() {
 
         // alert(`Selected equipment: ${button.dataset.equipmentId}`);
         document.getElementById('checkout-modal').showModal();
+        document.getElementById('borrower-name').focus();
     });
 
 
