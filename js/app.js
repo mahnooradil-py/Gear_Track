@@ -17,6 +17,22 @@ window.addEventListener("DOMContentLoaded", start);
 function start() {
     renderEquipmentList();
     renderActiveLoans();
+    
+    const container = document.getElementById('equipment-list');
+    container.addEventListener('click', (event) => {
+        const button = event.target.closest('button[data-equipment-id]');
+
+        if (!button) return;
+
+        selectedEquipmentId = button.dataset.equipmentId;
+
+        // alert(`Selected equipment: ${button.dataset.equipmentId}`);
+        document.getElementById('checkout-form').reset();
+        document.getElementById('checkout-modal').showModal();
+        /* document.getElementById('borrower-name').focus();
+        document.getElementById('borrower-email').value = ''
+        document.getElementById('return-date').value = ''; */
+    });
 }
 
 /**
@@ -35,21 +51,6 @@ async function renderEquipmentList() {
         <p>Status: <strong>${item.status}</strong></p>
         ${item.status === 'available' ? `<button class="btn" data-equipment-id="${item.id}">Checkout</button>` : ''}
     </li>`).join('');
-
-    container.addEventListener('click', (event) => {
-        const button = event.target.closest('button[data-equipment-id]');
-
-        if (!button) return;
-
-        selectedEquipmentId = button.dataset.equipmentId;
-
-        // alert(`Selected equipment: ${button.dataset.equipmentId}`);
-        document.getElementById('checkout-form').reset();
-        document.getElementById('checkout-modal').showModal();
-        /* document.getElementById('borrower-name').focus();
-        document.getElementById('borrower-email').value = ''
-        document.getElementById('return-date').value = ''; */
-    });
 
 
 }
