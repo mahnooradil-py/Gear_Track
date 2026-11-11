@@ -86,6 +86,10 @@ document.getElementById('checkout-form').addEventListener('submit', async (event
 
         await renderActiveLoans();
 
+    } catch (error) {
+        console.error('Checkout failed:', error);
+        alert('Checkout failed. Please try again.');
+
     } finally {
         submitButton.disabled = false;
     }
