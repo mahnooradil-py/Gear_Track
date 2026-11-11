@@ -18,9 +18,11 @@ function start() {
     renderEquipmentList();
     renderActiveLoans();
 
-    const today = new Date().toLocaleDateString('en-CA');
-    document.getElementById('return-date').min = today;
+    const today = new Date();
+    const localDate = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
     
+    document.getElementById('return-date').min = localDate;
+
     const container = document.getElementById('equipment-list');
     container.addEventListener('click', (event) => {
         const button = event.target.closest('button[data-equipment-id]');
