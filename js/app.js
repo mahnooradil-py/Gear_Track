@@ -17,7 +17,7 @@ window.addEventListener("DOMContentLoaded", start);
 function start() {
     renderEquipmentList();
     renderActiveLoans();
-    
+
     const container = document.getElementById('equipment-list');
     container.addEventListener('click', (event) => {
         const button = event.target.closest('button[data-equipment-id]');
@@ -61,6 +61,9 @@ document.getElementById('cancel-checkout').addEventListener('click', () => {
 
 document.getElementById('checkout-form').addEventListener('submit', async (event) => {
     event.preventDefault();
+
+    const submitButton = event.submitter;
+    submitButton.disabled = true;
     // alert('Form submitted successfully!');
 
     const borrowerName = document.getElementById('borrower-name').value;
@@ -69,18 +72,23 @@ document.getElementById('checkout-form').addEventListener('submit', async (event
 
     // alert(`${selectedEquipmentId}, ${borrowerName}, ${borrowerEmail}, ${dueDate}`);
 
-    await dataService.saveLoan({
-        equipmentId: selectedEquipmentId,
-        borrowerName,
-        borrowerEmail,
-        dueDate
-    });
+    try {
+        await dataService.saveLoan({
+            equipmentId: selectedEquipmentId,
+            borrowerName,
+            borrowerEmail,
+            dueDate
+        });
 
-    document.getElementById('checkout-modal').close();
+        document.getElementById('checkout-modal').close();
 
-    await renderEquipmentList();
+        await renderEquipmentList();
 
-    await renderActiveLoans();
+        await renderActiveLoans();
+
+    } finally {
+        submitButton.disabled = false;
+    }
 
 });
 
