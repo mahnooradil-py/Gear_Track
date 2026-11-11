@@ -18,6 +18,9 @@ function start() {
     renderEquipmentList();
     renderActiveLoans();
 
+    const today = new Date().toLocaleDateString('en-CA');
+    document.getElementById('return-date').min = today;
+    
     const container = document.getElementById('equipment-list');
     container.addEventListener('click', (event) => {
         const button = event.target.closest('button[data-equipment-id]');
