@@ -19,6 +19,12 @@ function start() {
     renderActiveLoans();
     loadCategories();
 
+    const categoryFilter = document.getElementById('category-filter');
+
+    categoryFilter.addEventListener('change', () => {
+        console.log(categoryFilter.value);
+    });
+
     const today = new Date();
     const localDate = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
 
@@ -50,7 +56,13 @@ async function renderEquipmentList() {
     const container = document.getElementById('equipment-list');
     const items = await dataService.getEquipment();
 
-    container.innerHTML = items.map(item => `
+    const selectCategory = document.getElementById('category-filter').value;
+
+    const filteredItems = items.filter(item =>
+        selectCategory === 'all' || item.category === selectCategory
+    );
+
+    container.innerHTML = filteredItems.map(item => `
     <li class="equipment-card status-${item.status}">
         <h3>${item.name}</h3>
         <span class="badge">${item.category}</span>
@@ -134,6 +146,16 @@ async function loadCategories() {
 
     const categories = equipment.map(item => item.category);
     const uniqueCategories = [...new Set(categories)];
+
+    const dropdown = document.getElementById('category-filter');
+
+    uniqueCategories.forEach(category => {
+        const option = document.createElement('option');
+        option.value = category;
+        option.textContent = category;
+        dropdown.appendChild(option);
+    })
+
     console.log(uniqueCategories);
     console.log(categories);
 
