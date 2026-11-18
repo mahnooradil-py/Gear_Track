@@ -133,6 +133,8 @@ async function loadCategories() {
     console.log(equipment);
 
     const categories = equipment.map(item => item.category);
+    const uniqueCategories = [...new Set(categories)];
+    console.log(uniqueCategories);
     console.log(categories);
 
 }
