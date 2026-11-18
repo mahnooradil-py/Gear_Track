@@ -17,10 +17,11 @@ window.addEventListener("DOMContentLoaded", start);
 function start() {
     renderEquipmentList();
     renderActiveLoans();
+    loadCategories();
 
     const today = new Date();
     const localDate = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
-    
+
     document.getElementById('return-date').min = localDate;
 
     const container = document.getElementById('equipment-list');
@@ -125,4 +126,13 @@ async function renderActiveLoans() {
     </div>
     `;
     }).join('');
+}
+
+async function loadCategories() {
+    const equipment = await dataService.getEquipment();
+    console.log(equipment);
+
+    const categories = equipment.map(item => item.category);
+    console.log(categories);
+
 }
