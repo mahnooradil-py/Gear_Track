@@ -22,7 +22,8 @@ function start() {
     const categoryFilter = document.getElementById('category-filter');
 
     categoryFilter.addEventListener('change', () => {
-        console.log(categoryFilter.value);
+        // console.log(categoryFilter.value);
+        renderEquipmentList();
     });
 
     const today = new Date();
