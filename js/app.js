@@ -63,6 +63,8 @@ async function renderEquipmentList() {
         selectCategory === 'all' || item.category === selectCategory
     );
 
+    container.textContent = '';
+
     container.innerHTML = filteredItems.map(item => `
     <li class="equipment-card status-${item.status}">
         <h3>${item.name}</h3>
