@@ -67,11 +67,16 @@ async function renderEquipmentList() {
 
     filteredItems.forEach(item => {
         const card = document.createElement('li');
-        card.className = 'equipment-card status-${item.status}';
+        card.className = `equipment-card status-${item.status}`;
 
         const name = document.createElement('h3');
         name.textContent = item.name;
         card.appendChild(name);
+
+        const badge = document.createElement('span');
+        badge.className = 'badge';
+        badge.textContent = item.category;
+        card.appendChild(badge);
     });
 
     container.innerHTML = filteredItems.map(item => `
