@@ -65,6 +65,15 @@ async function renderEquipmentList() {
 
     container.textContent = '';
 
+    filteredItems.forEach(item => {
+        const card = document.createElement('li');
+        card.className = 'equipment-card status-${item.status}';
+
+        const name = document.createElement('h3');
+        name.textContent = item.name;
+        card.appendChild(name);
+    });
+
     container.innerHTML = filteredItems.map(item => `
     <li class="equipment-card status-${item.status}">
         <h3>${item.name}</h3>
