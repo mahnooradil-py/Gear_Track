@@ -77,6 +77,7 @@ async function renderEquipmentList() {
         badge.className = 'badge';
         badge.textContent = item.category;
         card.appendChild(badge);
+        container.appendChild(card);
     });
     /*
         container.innerHTML = filteredItems.map(item => `
