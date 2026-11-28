@@ -77,6 +77,11 @@ async function renderEquipmentList() {
         badge.className = 'badge';
         badge.textContent = item.category;
         card.appendChild(badge);
+
+        const status = document.createElement('p');
+        status.textContent = `Status: ${item.status}`;
+        card.appendChild(status);
+
         container.appendChild(card);
     });
     /*
@@ -88,93 +93,93 @@ async function renderEquipmentList() {
             ${item.status === 'available' ? `<button class="btn" data-equipment-id="${item.id}">Checkout</button>` : ''}
         </li>`).join('');
     */
-    
-    } 
 
-    document.getElementById('cancel-checkout').addEventListener('click', () => {
+}
+
+document.getElementById('cancel-checkout').addEventListener('click', () => {
+    document.getElementById('checkout-modal').close();
+});
+
+document.getElementById('checkout-form').addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    const submitButton = event.submitter;
+    submitButton.disabled = true;
+    // alert('Form submitted successfully!');
+
+    const borrowerName = document.getElementById('borrower-name').value;
+    const borrowerEmail = document.getElementById('borrower-email').value;
+    const dueDate = document.getElementById('return-date').value;
+
+    // alert(`${selectedEquipmentId}, ${borrowerName}, ${borrowerEmail}, ${dueDate}`);
+
+    try {
+        await dataService.saveLoan({
+            equipmentId: selectedEquipmentId,
+            borrowerName,
+            borrowerEmail,
+            dueDate
+        });
+
         document.getElementById('checkout-modal').close();
-    });
 
-    document.getElementById('checkout-form').addEventListener('submit', async (event) => {
-        event.preventDefault();
+        await renderEquipmentList();
 
-        const submitButton = event.submitter;
-        submitButton.disabled = true;
-        // alert('Form submitted successfully!');
+        await renderActiveLoans();
 
-        const borrowerName = document.getElementById('borrower-name').value;
-        const borrowerEmail = document.getElementById('borrower-email').value;
-        const dueDate = document.getElementById('return-date').value;
+    } catch (error) {
+        console.error('Checkout failed:', error);
+        alert('Checkout failed. Please try again.');
 
-        // alert(`${selectedEquipmentId}, ${borrowerName}, ${borrowerEmail}, ${dueDate}`);
+    } finally {
+        submitButton.disabled = false;
+    }
 
-        try {
-            await dataService.saveLoan({
-                equipmentId: selectedEquipmentId,
-                borrowerName,
-                borrowerEmail,
-                dueDate
-            });
+});
 
-            document.getElementById('checkout-modal').close();
+/**
+ * Render the list of active loans into the page.
+ * It also looks up the equipment name for each loan.
+ */
+async function renderActiveLoans() {
+    const container = document.getElementById('active-loans-list');
+    const loans = await dataService.getLoans();
+    const equipment = await dataService.getEquipment();
 
-            await renderEquipmentList();
+    if (loans.length === 0) {
+        container.innerHTML = '<p>No active loans.</p>';
+        return;
+    }
 
-            await renderActiveLoans();
-
-        } catch (error) {
-            console.error('Checkout failed:', error);
-            alert('Checkout failed. Please try again.');
-
-        } finally {
-            submitButton.disabled = false;
-        }
-
-    });
-
-    /**
-     * Render the list of active loans into the page.
-     * It also looks up the equipment name for each loan.
-     */
-    async function renderActiveLoans() {
-        const container = document.getElementById('active-loans-list');
-        const loans = await dataService.getLoans();
-        const equipment = await dataService.getEquipment();
-
-        if (loans.length === 0) {
-            container.innerHTML = '<p>No active loans.</p>';
-            return;
-        }
-
-        container.innerHTML = loans.map(loan => {
-            const item = equipment.find(e => e.id === loan.equipmentId);
-            return `
+    container.innerHTML = loans.map(loan => {
+        const item = equipment.find(e => e.id === loan.equipmentId);
+        return `
     <div class="loan-card" data-loan-id="${loan.id}">
         <h4>${item ? item.name : 'Unknown Equipment'}</h4>
         <p><strong>Borrower:</strong> ${loan.borrowerName} (${loan.borrowerEmail})</p>
         <p><strong>Due Date:</strong> ${loan.dueDate}</p>
     </div>
     `;
-        }).join('');
-    }
+    }).join('');
+}
 
-    async function loadCategories() {
-        const equipment = await dataService.getEquipment();
-        console.log(equipment);
+async function loadCategories() {
+    const equipment = await dataService.getEquipment();
+    console.log(equipment);
 
-        const categories = equipment.map(item => item.category);
-        const uniqueCategories = [...new Set(categories)];
+    const categories = equipment.map(item => item.category);
+    const uniqueCategories = [...new Set(categories)];
 
-        const dropdown = document.getElementById('category-filter');
+    const dropdown = document.getElementById('category-filter');
 
-        uniqueCategories.forEach(category => {
-            const option = document.createElement('option');
-            option.value = category;
-            option.textContent = category;
-            dropdown.appendChild(option);
-        })
+    uniqueCategories.forEach(category => {
+        const option = document.createElement('option');
+        option.value = category;
+        option.textContent = category;
+        dropdown.appendChild(option);
+    })
 
-        console.log(uniqueCategories);
-        console.log(categories);
+    console.log(uniqueCategories);
+    console.log(categories);
 
-    }
+}
