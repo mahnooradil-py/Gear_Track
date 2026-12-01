@@ -82,17 +82,15 @@ async function renderEquipmentList() {
         status.textContent = `Status: ${item.status}`;
         card.appendChild(status);
 
+        if (item.status === 'available') {
+            const button = document.createElement('button');
+            button.className = 'btn';
+            button.dataset.equipmentId = item.id;
+            button.textContent = 'Checkout';
+            card.appendChild(button);
+        }
         container.appendChild(card);
     });
-    /*
-        container.innerHTML = filteredItems.map(item => `
-        <li class="equipment-card status-${item.status}">
-            <h3>${item.name}</h3>
-            <span class="badge">${item.category}</span>
-            <p>Status: <strong>${item.status}</strong></p>
-            ${item.status === 'available' ? `<button class="btn" data-equipment-id="${item.id}">Checkout</button>` : ''}
-        </li>`).join('');
-    */
 
 }
 
