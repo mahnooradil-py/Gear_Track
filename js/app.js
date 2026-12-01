@@ -149,17 +149,13 @@ async function renderActiveLoans() {
         return;
     }
 
-    container.innerHTML = loans.map(loan => {
+    container.textContent = ''; 
+    loans.forEach(loan => {
+        
         const item = equipment.find(e => e.id === loan.equipmentId);
         return `
-    <div class="loan-card" data-loan-id="${loan.id}">
-        <h4>${item ? item.name : 'Unknown Equipment'}</h4>
-        <p><strong>Borrower:</strong> ${loan.borrowerName} (${loan.borrowerEmail})</p>
-        <p><strong>Due Date:</strong> ${loan.dueDate}</p>
-    </div>
-    `;
-    }).join('');
-}
+    
+    )}
 
 async function loadCategories() {
     const equipment = await dataService.getEquipment();
