@@ -158,6 +158,10 @@ async function renderActiveLoans() {
         card.className = 'loan-card';
         card.dataset.loanId = loan.id;
 
+        const name = document.createElement('h4')
+        name.textContent = item ? item.name : 'Unknown Equipment';
+        card.appendChild(name);
+
         container.appendChild(card);
 
     });
