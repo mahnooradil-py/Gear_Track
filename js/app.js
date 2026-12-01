@@ -145,7 +145,7 @@ async function renderActiveLoans() {
     const equipment = await dataService.getEquipment();
 
     if (loans.length === 0) {
-        container.innerHTML = '<p>No active loans.</p>';
+        container.textContent = 'No active loans.';
         return;
     }
 
