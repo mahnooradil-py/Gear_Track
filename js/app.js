@@ -162,6 +162,7 @@ async function renderActiveLoans() {
 
     });
 
+}
     async function loadCategories() {
         const equipment = await dataService.getEquipment();
         console.log(equipment);
