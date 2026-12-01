@@ -149,31 +149,36 @@ async function renderActiveLoans() {
         return;
     }
 
-    container.textContent = ''; 
+    container.textContent = '';
     loans.forEach(loan => {
-        
+
         const item = equipment.find(e => e.id === loan.equipmentId);
-        return `
-    
-    )}
 
-async function loadCategories() {
-    const equipment = await dataService.getEquipment();
-    console.log(equipment);
+        const card = document.createElement('article');
+        card.className = 'loan-card';
+        card.dataset.loanId = loan.id;
 
-    const categories = equipment.map(item => item.category);
-    const uniqueCategories = [...new Set(categories)];
+        container.appendChild(card);
 
-    const dropdown = document.getElementById('category-filter');
+    });
 
-    uniqueCategories.forEach(category => {
-        const option = document.createElement('option');
-        option.value = category;
-        option.textContent = category;
-        dropdown.appendChild(option);
-    })
+    async function loadCategories() {
+        const equipment = await dataService.getEquipment();
+        console.log(equipment);
 
-    console.log(uniqueCategories);
-    console.log(categories);
+        const categories = equipment.map(item => item.category);
+        const uniqueCategories = [...new Set(categories)];
 
-}
+        const dropdown = document.getElementById('category-filter');
+
+        uniqueCategories.forEach(category => {
+            const option = document.createElement('option');
+            option.value = category;
+            option.textContent = category;
+            dropdown.appendChild(option);
+        })
+
+        console.log(uniqueCategories);
+        console.log(categories);
+
+    }
