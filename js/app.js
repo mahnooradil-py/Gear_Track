@@ -22,7 +22,6 @@ function start() {
     const categoryFilter = document.getElementById('category-filter');
 
     categoryFilter.addEventListener('change', () => {
-        // console.log(categoryFilter.value);
         renderEquipmentList();
     });
 
@@ -39,12 +38,8 @@ function start() {
 
         selectedEquipmentId = button.dataset.equipmentId;
 
-        // alert(`Selected equipment: ${button.dataset.equipmentId}`);
         document.getElementById('checkout-form').reset();
         document.getElementById('checkout-modal').showModal();
-        /* document.getElementById('borrower-name').focus();
-        document.getElementById('borrower-email').value = ''
-        document.getElementById('return-date').value = ''; */
     });
 }
 
@@ -103,13 +98,10 @@ document.getElementById('checkout-form').addEventListener('submit', async (event
 
     const submitButton = event.submitter;
     submitButton.disabled = true;
-    // alert('Form submitted successfully!');
 
     const borrowerName = document.getElementById('borrower-name').value;
     const borrowerEmail = document.getElementById('borrower-email').value;
     const dueDate = document.getElementById('return-date').value;
-
-    // alert(`${selectedEquipmentId}, ${borrowerName}, ${borrowerEmail}, ${dueDate}`);
 
     try {
         await dataService.saveLoan({
@@ -158,7 +150,7 @@ async function renderActiveLoans() {
         card.className = 'loan-card';
         card.dataset.loanId = loan.id;
 
-        const name = document.createElement('h4')
+        const name = document.createElement('h4');
         name.textContent = item ? item.name : 'Unknown Equipment';
         card.appendChild(name);
 
@@ -177,7 +169,6 @@ async function renderActiveLoans() {
 }
 async function loadCategories() {
     const equipment = await dataService.getEquipment();
-    console.log(equipment);
 
     const categories = equipment.map(item => item.category);
     const uniqueCategories = [...new Set(categories)];
@@ -189,9 +180,5 @@ async function loadCategories() {
         option.value = category;
         option.textContent = category;
         dropdown.appendChild(option);
-    })
-
-    console.log(uniqueCategories);
-    console.log(categories);
-
+    });
 }
