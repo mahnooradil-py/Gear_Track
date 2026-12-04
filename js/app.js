@@ -166,6 +166,10 @@ async function renderActiveLoans() {
         borrower.textContent = `Borrower: ${loan.borrowerName} (${loan.borrowerEmail})`;
         card.appendChild(borrower);
 
+        const dueDate = document.createElement('p');
+        dueDate.textContent = `Due Date: ${loan.dueDate}`;
+        card.appendChild(dueDate);
+
         container.appendChild(card);
 
     });
