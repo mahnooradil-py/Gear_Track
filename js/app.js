@@ -41,6 +41,16 @@ function start() {
         document.getElementById('checkout-form').reset();
         document.getElementById('checkout-modal').showModal();
     });
+
+    const loansContainer = document.getElementById('active-loans-list');
+
+    loansContainer.addEventListener('click', (event) => {
+        const button = event.target.closest('button[data-loan-id]');
+
+        if (!button) return;
+
+        alert(button.dataset.loanId);
+    })
 }
 
 /**
@@ -161,6 +171,12 @@ async function renderActiveLoans() {
         const dueDate = document.createElement('p');
         dueDate.textContent = `Due Date: ${loan.dueDate}`;
         card.appendChild(dueDate);
+
+        const returnButton = document.createElement('button');
+        returnButton.className = 'btn';
+        returnButton.dataset.loanId = loan.id;
+        returnButton.textContent = 'Mark Returned';
+        card.appendChild(returnButton);
 
         container.appendChild(card);
 
