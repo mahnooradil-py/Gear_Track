@@ -118,5 +118,12 @@ export const dataService = {
         }
 
         return newLoan;
+    };
+
+    async returnLoan(loanId) {
+        const loans = await this.getLoans();
+        const loan = loans.find(1 => 1.id === loanId);
+
     }
+
 };
