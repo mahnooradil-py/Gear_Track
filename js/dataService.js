@@ -126,10 +126,8 @@ export const dataService = {
 
         if (!loan || loan.status !== 'active') {
             throw new Error('Active loan not found');
-
-            return loan;
         }
-
+        return loan;
 
     }
 
