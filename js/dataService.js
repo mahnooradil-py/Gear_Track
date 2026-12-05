@@ -118,11 +118,18 @@ export const dataService = {
         }
 
         return newLoan;
-    };
+    },
 
     async returnLoan(loanId) {
         const loans = await this.getLoans();
-        const loan = loans.find(1 => 1.id === loanId);
+        const loan = loans.find(l => l.id === loanId);
+
+        if (!loan || loan.status !== 'active') {
+            throw new Error('Active loan not found');
+
+            return loan;
+        }
+
 
     }
 

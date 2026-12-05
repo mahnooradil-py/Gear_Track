@@ -44,12 +44,12 @@ function start() {
 
     const loansContainer = document.getElementById('active-loans-list');
 
-    loansContainer.addEventListener('click', (event) => {
+    loansContainer.addEventListener('click', async (event) => {
         const button = event.target.closest('button[data-loan-id]');
 
         if (!button) return;
 
-        alert(button.dataset.loanId);
+        alert(loan.borrowerName);
     })
 }
 
