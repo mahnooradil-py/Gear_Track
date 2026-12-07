@@ -131,7 +131,12 @@ export const dataService = {
         const equipment = await this.getEquipment();
         const item = equipment.find(e => e.id === loan.equipmentId);
 
-        return item;
+        if (!item) {
+            throw new Error('Equipment not found');
+        }
+        loan.status = 'returned';
+
+        return loan;
 
     }
 
