@@ -127,7 +127,11 @@ export const dataService = {
         if (!loan || loan.status !== 'active') {
             throw new Error('Active loan not found');
         }
-        return loan;
+
+        const equipment = await this.getEquipment();
+        const item = equipment.find(e => e.id === loan.equipmentId);
+
+        return item;
 
     }
 

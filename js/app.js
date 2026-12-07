@@ -49,8 +49,8 @@ function start() {
 
         if (!button) return;
 
-        const loan = await dataService.returnLoan(button.dataset.loanId);
-        alert(loan.borrowerName);
+        const item = await dataService.returnLoan(button.dataset.loanId);
+        alert(item.name);
     });
 }
 
