@@ -49,8 +49,8 @@ function start() {
 
         if (!button) return;
 
-        const loan = await dataService.returnLoan(button.dataset.loanId);
-        alert(loan.status);
+        const item = await dataService.returnLoan(button.dataset.loanId);
+        alert(item.status);
     });
 }
 
@@ -146,14 +146,15 @@ async function renderActiveLoans() {
     const container = document.getElementById('active-loans-list');
     const loans = await dataService.getLoans();
     const equipment = await dataService.getEquipment();
+    const activeLoans = loans.filter(loan => loan.status === 'active');
 
-    if (loans.length === 0) {
+    if (activeLoans.length === 0) {
         container.textContent = 'No active loans.';
         return;
     }
 
     container.textContent = '';
-    loans.forEach(loan => {
+    activeLoans.forEach(loan => {
 
         const item = equipment.find(e => e.id === loan.equipmentId);
 

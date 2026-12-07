@@ -135,8 +135,9 @@ export const dataService = {
             throw new Error('Equipment not found');
         }
         loan.status = 'returned';
+        item.status = 'available';
 
-        return loan;
+        return item;
 
     }
 
