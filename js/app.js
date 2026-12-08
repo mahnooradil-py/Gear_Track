@@ -49,94 +49,104 @@ function start() {
 
         if (!button) return;
 
-        const item = await dataService.returnLoan(button.dataset.loanId);
-        alert(item.status);
-    });
-}
-
-/**
- * Render the equipment list into the page.
- * This loads all equipment items from localStorage via dataService,
- * then creates HTML cards for each item.
- */
-async function renderEquipmentList() {
-    const container = document.getElementById('equipment-list');
-    const items = await dataService.getEquipment();
-
-    const selectCategory = document.getElementById('category-filter').value;
-
-    const filteredItems = items.filter(item =>
-        selectCategory === 'all' || item.category === selectCategory
-    );
-
-    container.textContent = '';
-
-    filteredItems.forEach(item => {
-        const card = document.createElement('li');
-        card.className = `equipment-card status-${item.status}`;
-
-        const name = document.createElement('h3');
-        name.textContent = item.name;
-        card.appendChild(name);
-
-        const badge = document.createElement('span');
-        badge.className = 'badge';
-        badge.textContent = item.category;
-        card.appendChild(badge);
-
-        const status = document.createElement('p');
-        status.textContent = `Status: ${item.status}`;
-        card.appendChild(status);
-
-        if (item.status === 'available') {
-            const button = document.createElement('button');
-            button.className = 'btn';
-            button.dataset.equipmentId = item.id;
-            button.textContent = 'Checkout';
-            card.appendChild(button);
+        button.disabled = true;
+        try {
+            await dataService.returnLoan(button.dataset.loanId);
+            await renderEquipmentList();
+            await renderActiveLoans();
+        } catch (error) {
+            console.error('Return failed:', error);
+            alert('Return failed. Please try again.');
+        } finally {
+            button.disabled = false;
         }
-        container.appendChild(card);
     });
 
-}
+    /**
+     * Render the equipment list into the page.
+     * This loads all equipment items from localStorage via dataService,
+     * then creates HTML cards for each item.
+     */
+    async function renderEquipmentList() {
+        const container = document.getElementById('equipment-list');
+        const items = await dataService.getEquipment();
 
-document.getElementById('cancel-checkout').addEventListener('click', () => {
-    document.getElementById('checkout-modal').close();
-});
+        const selectCategory = document.getElementById('category-filter').value;
 
-document.getElementById('checkout-form').addEventListener('submit', async (event) => {
-    event.preventDefault();
+        const filteredItems = items.filter(item =>
+            selectCategory === 'all' || item.category === selectCategory
+        );
 
-    const submitButton = event.submitter;
-    submitButton.disabled = true;
+        container.textContent = '';
 
-    const borrowerName = document.getElementById('borrower-name').value;
-    const borrowerEmail = document.getElementById('borrower-email').value;
-    const dueDate = document.getElementById('return-date').value;
+        filteredItems.forEach(item => {
+            const card = document.createElement('li');
+            card.className = `equipment-card status-${item.status}`;
 
-    try {
-        await dataService.saveLoan({
-            equipmentId: selectedEquipmentId,
-            borrowerName,
-            borrowerEmail,
-            dueDate
+            const name = document.createElement('h3');
+            name.textContent = item.name;
+            card.appendChild(name);
+
+            const badge = document.createElement('span');
+            badge.className = 'badge';
+            badge.textContent = item.category;
+            card.appendChild(badge);
+
+            const status = document.createElement('p');
+            status.textContent = `Status: ${item.status}`;
+            card.appendChild(status);
+
+            if (item.status === 'available') {
+                const button = document.createElement('button');
+                button.className = 'btn';
+                button.dataset.equipmentId = item.id;
+                button.textContent = 'Checkout';
+                card.appendChild(button);
+            }
+            container.appendChild(card);
         });
 
-        document.getElementById('checkout-modal').close();
-
-        await renderEquipmentList();
-
-        await renderActiveLoans();
-
-    } catch (error) {
-        console.error('Checkout failed:', error);
-        alert('Checkout failed. Please try again.');
-
-    } finally {
-        submitButton.disabled = false;
     }
 
-});
+    document.getElementById('cancel-checkout').addEventListener('click', () => {
+        document.getElementById('checkout-modal').close();
+    });
+
+    document.getElementById('checkout-form').addEventListener('submit', async (event) => {
+        event.preventDefault();
+
+        const submitButton = event.submitter;
+        submitButton.disabled = true;
+
+        const borrowerName = document.getElementById('borrower-name').value;
+        const borrowerEmail = document.getElementById('borrower-email').value;
+        const dueDate = document.getElementById('return-date').value;
+
+        try {
+            await dataService.saveLoan({
+                equipmentId: selectedEquipmentId,
+                borrowerName,
+                borrowerEmail,
+                dueDate
+            });
+
+            document.getElementById('checkout-modal').close();
+
+            await renderEquipmentList();
+
+            await renderActiveLoans();
+
+        } catch (error) {
+            console.error('Checkout failed:', error);
+            alert('Checkout failed. Please try again.');
+
+        } finally {
+            submitButton.disabled = false;
+        }
+
+    });
+
+}
 
 /**
  * Render the list of active loans into the page.
