@@ -137,6 +137,9 @@ export const dataService = {
         loan.status = 'returned';
         item.status = 'available';
 
+        localStorage.setItem(STORAGE_KEYS.LOANS, JSON.stringify(loans));
+        localStorage.setItem(STORAGE_KEYS.Equipment, JSON.stringify(equipment));
+
         return item;
 
     }
