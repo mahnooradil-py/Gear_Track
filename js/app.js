@@ -167,6 +167,7 @@ async function renderActiveLoans() {
 
     if (activeLoans.length === 0) {
         container.textContent = 'No active loans.';
+        document.getElementById('overdue-summary').textContent = '0 Overdue Loans';
         return;
     }
 
@@ -211,6 +212,9 @@ async function renderActiveLoans() {
     });
 
     console.log('Overdue loans:', overdueCount);
+
+    document.getElementById('overdue-summary').textContent =
+        `${overdueCount} Overdue ${overdueCount === 1 ? 'Loan' : 'Loans'}`;
 
 }
 async function loadCategories() {
