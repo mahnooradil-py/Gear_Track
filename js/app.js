@@ -161,6 +161,8 @@ async function renderActiveLoans() {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
+    let overdueCount = 0;
+
     console.log(today);
 
     if (activeLoans.length === 0) {
@@ -182,6 +184,7 @@ async function renderActiveLoans() {
 
         if (isOverdue) {
             card.classList.add('overdue');
+            overdueCount++;
         }
         card.dataset.loanId = loan.id;
 
@@ -206,6 +209,8 @@ async function renderActiveLoans() {
         container.appendChild(card);
 
     });
+
+    console.log('Overdue loans:', overdueCount);
 
 }
 async function loadCategories() {
