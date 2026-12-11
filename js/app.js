@@ -158,6 +158,11 @@ async function renderActiveLoans() {
     const equipment = await dataService.getEquipment();
     const activeLoans = loans.filter(loan => loan.status === 'active');
 
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    console.log(today);
+
     if (activeLoans.length === 0) {
         container.textContent = 'No active loans.';
         return;
@@ -165,6 +170,10 @@ async function renderActiveLoans() {
 
     container.textContent = '';
     activeLoans.forEach(loan => {
+
+        const dueDateValue = new Date(loan.dueDate + 'T00:00:00');
+        const isOverdue = dueDateValue < today;
+        console.log(loan.borrowerName, isOverdue);
 
         const item = equipment.find(e => e.id === loan.equipmentId);
 
