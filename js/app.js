@@ -179,6 +179,10 @@ async function renderActiveLoans() {
 
         const card = document.createElement('article');
         card.className = 'loan-card';
+
+        if (isOverdue) {
+            card.classList.add('overdue');
+        }
         card.dataset.loanId = loan.id;
 
         const name = document.createElement('h4');
