@@ -26,8 +26,13 @@ function start() {
     });
 
     const searchInput = document.getElementById('equipment-search');
+    let searchTimeout;
+
     searchInput.addEventListener('input', () => {
-        renderEquipmentList();
+        clearTimeout(searchTimeout);
+        searchTimeout = setTimeout(() => {
+            renderEquipmentList();
+        }, 300);
     });
 
     const today = new Date();
@@ -81,7 +86,7 @@ function start() {
 
         const filteredItems = items.filter(item =>
             (selectCategory === 'all' || item.category === selectCategory) &&
-            item.name.toLowerCase().includes(searchQuery)
+            (item.name.toLowerCase().includes(searchQuery) || item.id.toLowerCase().includes(searchQuery))
         );
 
         container.textContent = '';
