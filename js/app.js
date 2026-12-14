@@ -25,6 +25,11 @@ function start() {
         renderEquipmentList();
     });
 
+    const searchInput = document.getElementById('equipment-search');
+    searchInput.addEventListener('input', () => {
+        renderEquipmentList();
+    });
+
     const today = new Date();
     const localDate = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
 
@@ -72,9 +77,11 @@ function start() {
         const items = await dataService.getEquipment();
 
         const selectCategory = document.getElementById('category-filter').value;
+        const searchQuery = document.getElementById('equipment-search').value;
 
         const filteredItems = items.filter(item =>
-            selectCategory === 'all' || item.category === selectCategory
+            (selectCategory === 'all' || item.category === selectCategory) &&
+            item.name.includes(searchQuery)
         );
 
         container.textContent = '';
