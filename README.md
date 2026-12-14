@@ -72,29 +72,42 @@ const equipment = await dataService.getEquipment();
   Allows staff to loan available equipment using a checkout modal.
 
 - **Category Filtering (GT-102):**
-  Allows staff to filter equipment by dynamically generated categories without
-  reloading the page.
+  Allows staff to filter equipment by dynamically generated categories without reloading the page.
 
 - **Secure DOM Rendering (GT-103):**
   Uses built-in DOM methods to reduce the risk of XSS attacks.
+
+- **Equipment Return (GT-104):**
+  Allows staff to return borrowed equipment and automatically update equipment availability and active loans.
+
+- **Overdue Loan Awareness (GT-105):**
+  Highlights overdue loans and displays a dynamic overdue loan counter.
+
+- **Live Inventory Search (GT-106):**
+  Supports case-insensitive searches by equipment name or ID, with a 300ms debounce and an inline message when no equipment matches.
+
+- **Accessibility Improvements:**
+  Improved colour contrast, heading structure, form labels and ARIA attributes. WAVE testing achieved a score of 10/10 with no detected errors.
 
 ## Feature Backlog Overview
 
 ### Core Tickets
 
-- **`GT-101`:**Checkout Form Modal
+- **`GT-101`:** Checkout Form Modal
 - **`GT-102`:** Equipment Category Filtering
 - **`GT-103`:** DOM-based XSS Mitigation
 - **`GT-104`:** Return Gear / Check-In Flow
 
 **Stretch - choose 2:**
 
-* **`GT-105` (Medium-High):** Overdue Loan Awareness
-* **`GT-106` (Medium-High):** Live Inventory Search & Debouncing
-* **`GT-107` (High):** Department Usage Stats Dashboard
-* **`GT-108` (High):** Client-Side CSV Data Export
+* **`GT-105`:** Overdue Loan Awareness
+* **`GT-106`:** Live Inventory Search & Debouncing
+* **`GT-107`:** Department Usage Stats Dashboard
+* **`GT-108`:** Client-Side CSV Data Export
 
 Refer to `backlog.md` for full acceptance criteria. Core tickets are mandatory; complete 2 of the 4 Stretch tickets.
+
+All four core tickets (GT-101 to GT-104) and the two selected stretch tickets (GT-105 and GT-106) have been completed and tested.
 
 ## Architectural Decision Records (ADRs)
 
@@ -104,3 +117,6 @@ and consequences of each decision.
 
 - **ADR-0001:** Using HTML Dialog Element for Checkout Modal.
 - **ADR-0002:** DOM-based XSS Mitigation.
+- **ADR-0003:** Equipment Return and Check-In Flow.
+- **ADR-0004:** Overdue Loan Detection and Notification.
+- **ADR-0005:** Live Inventory Search and Debouncing.

@@ -26,6 +26,7 @@ function start() {
     });
 
     const searchInput = document.getElementById('equipment-search');
+    // Debounce search input to reduce unnecessary rendering.
     let searchTimeout;
 
     searchInput.addEventListener('input', () => {
@@ -90,6 +91,13 @@ function start() {
         );
 
         container.textContent = '';
+
+        if (filteredItems.length === 0) {
+            const message = document.createElement('li');
+            message.textContent = 'No equipment matching your search';
+            container.appendChild(message);
+            return;
+        }
 
         filteredItems.forEach(item => {
             const card = document.createElement('li');
