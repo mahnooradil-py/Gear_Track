@@ -150,7 +150,8 @@ function start() {
 
 /**
  * Render the list of active loans into the page.
- * It also looks up the equipment name for each loan.
+ * Look up the equipment name for each loan.
+ * Highlight overdue loans and update the overdue summary.
  */
 async function renderActiveLoans() {
     const container = document.getElementById('active-loans-list');
@@ -158,12 +159,11 @@ async function renderActiveLoans() {
     const equipment = await dataService.getEquipment();
     const activeLoans = loans.filter(loan => loan.status === 'active');
 
+    // Reset the time to  midnight to compare dates only.
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
     let overdueCount = 0;
-
-    console.log(today);
 
     if (activeLoans.length === 0) {
         container.textContent = 'No active loans.';
@@ -174,15 +174,16 @@ async function renderActiveLoans() {
     container.textContent = '';
     activeLoans.forEach(loan => {
 
+        // A loan is overdue only if its due date is before tooday.
         const dueDateValue = new Date(loan.dueDate + 'T00:00:00');
         const isOverdue = dueDateValue < today;
-        console.log(loan.borrowerName, isOverdue);
 
         const item = equipment.find(e => e.id === loan.equipmentId);
 
         const card = document.createElement('article');
         card.className = 'loan-card';
 
+        // Highlight overdue loans and increase the overdue count.
         if (isOverdue) {
             card.classList.add('overdue');
             overdueCount++;
@@ -211,8 +212,7 @@ async function renderActiveLoans() {
 
     });
 
-    console.log('Overdue loans:', overdueCount);
-
+    //  Update the summary with the correct singular or plural wording.
     document.getElementById('overdue-summary').textContent =
         `${overdueCount} Overdue ${overdueCount === 1 ? 'Loan' : 'Loans'}`;
 
