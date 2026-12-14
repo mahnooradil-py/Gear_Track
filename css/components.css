@@ -62,7 +62,7 @@
     border-left: 4px solid var(--primary);
 }
 
-.loan-card h4 {
+.loan-card h3 {
     font-size: 1rem;
     color: var(--text-main);
     margin-bottom: 6px;
@@ -104,9 +104,9 @@
 }
 
 .btn-secondary {
-    background-color: #718096;
+    background-color: #4a5568;
 }
 
 .btn-secondary:hover {
-    background-color: #4a5568;
+    background-color: #2d3748;
 }

@@ -159,7 +159,7 @@ async function renderActiveLoans() {
     const equipment = await dataService.getEquipment();
     const activeLoans = loans.filter(loan => loan.status === 'active');
 
-    // Reset the time to  midnight to compare dates only.
+    // Reset the time to midnight to compare dates only.
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
@@ -174,7 +174,7 @@ async function renderActiveLoans() {
     container.textContent = '';
     activeLoans.forEach(loan => {
 
-        // A loan is overdue only if its due date is before tooday.
+        // A loan is overdue only if its due date is before today.
         const dueDateValue = new Date(loan.dueDate + 'T00:00:00');
         const isOverdue = dueDateValue < today;
 
@@ -190,7 +190,7 @@ async function renderActiveLoans() {
         }
         card.dataset.loanId = loan.id;
 
-        const name = document.createElement('h4');
+        const name = document.createElement('h3');
         name.textContent = item ? item.name : 'Unknown Equipment';
         card.appendChild(name);
 
@@ -199,7 +199,7 @@ async function renderActiveLoans() {
         card.appendChild(borrower);
 
         const dueDate = document.createElement('p');
-        dueDate.textContent = `Due Date: ${loan.dueDate}`;
+        dueDate.textContent = `Due Date: ${loan.dueDate}${isOverdue ? ' (Overdue)' : ''}`;
         card.appendChild(dueDate);
 
         const returnButton = document.createElement('button');
@@ -212,7 +212,7 @@ async function renderActiveLoans() {
 
     });
 
-    //  Update the summary with the correct singular or plural wording.
+    // Update the summary with the correct singular or plural wording.
     document.getElementById('overdue-summary').textContent =
         `${overdueCount} Overdue ${overdueCount === 1 ? 'Loan' : 'Loans'}`;
 

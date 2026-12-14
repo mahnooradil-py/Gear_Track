@@ -17,6 +17,8 @@
     </header>
 
     <main class="dashboard">
+
+        <!-- Equipment inventory and category filtering -->
         <section class="panel">
             <h2>Available Equipment</h2>
 
@@ -24,20 +26,22 @@
             <select id="category-filter">
                 <option value="all">All</option>
             </select>
-            
+
             <ul id="equipment-list" class="item-list"></ul>
 
         </section>
 
+        <!-- Active loans and overdue summary -->
         <section class="panel">
             <h2>Active Loans</h2>
-            <p id="overdue-summary" class="badge">0 Overdue Loans</p>
+            <p id="overdue-summary" class="badge" aria-live="polite">0 Overdue Loans</p>
             <div id="active-loans-list" class="item-list"></div>
         </section>
     </main>
 
-    <dialog id="checkout-modal">
-        <h2>Checkout Equipment</h2>
+    <!-- Equipment checkout modal -->
+    <dialog id="checkout-modal" aria-labelledby="checkout-title">
+        <h2 id="checkout-title">Checkout Equipment</h2>
 
         <form id="checkout-form">
             <label for="borrower-name">Borrower Name:</label>

@@ -120,6 +120,13 @@ export const dataService = {
         return newLoan;
     },
 
+    /**
+     * Mark an active loan as returned and make the equipment available.
+     * @param {string} loanId - The ID of the loan being returned.
+     * @returns {Promise<Equipment>} The updated equipment item.
+     * @throws {Error} If the active loan or equipment is not found.
+     */
+
     async returnLoan(loanId) {
         const loans = await this.getLoans();
         const loan = loans.find(l => l.id === loanId);
@@ -134,9 +141,12 @@ export const dataService = {
         if (!item) {
             throw new Error('Equipment not found');
         }
+
+        // Update both the loan and equipment statuses.
         loan.status = 'returned';
         item.status = 'available';
 
+        // Persist the updated loans and equipment in localStorage.
         localStorage.setItem(STORAGE_KEYS.LOANS, JSON.stringify(loans));
         localStorage.setItem(STORAGE_KEYS.EQUIPMENT, JSON.stringify(equipment));
 
