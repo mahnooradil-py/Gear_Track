@@ -77,11 +77,11 @@ function start() {
         const items = await dataService.getEquipment();
 
         const selectCategory = document.getElementById('category-filter').value;
-        const searchQuery = document.getElementById('equipment-search').value;
+        const searchQuery = document.getElementById('equipment-search').value.toLowerCase();
 
         const filteredItems = items.filter(item =>
             (selectCategory === 'all' || item.category === selectCategory) &&
-            item.name.includes(searchQuery)
+            item.name.toLowerCase().includes(searchQuery)
         );
 
         container.textContent = '';
